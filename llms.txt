@@ -215,6 +215,7 @@ function validateAddress(parts: AddressParts): AddressValidationResult;
 // --- Maps & GeoJSON helpers ---
 type Position = readonly [number, number];                   // [lng, lat]
 type BBox = readonly [number, number, number, number];       // [minLng, minLat, maxLng, maxLat]
+type Ring = readonly Position[];                             // one closed polygon ring
 interface Polygon { type: "Polygon"; coordinates: readonly (readonly Position[])[]; }
 interface MultiPolygon { type: "MultiPolygon"; coordinates: readonly (readonly (readonly Position[])[])[]; }
 type PolygonGeometry = Polygon | MultiPolygon;

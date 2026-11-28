@@ -78,7 +78,13 @@ export interface LocalUnit {
   readonly districtId: DistrictId;
   /** Total ward count. */
   readonly wards: number;
-  /** Centroid / headquarters coordinates (optional — only the metro/sub-metro have these in v1). */
+  /**
+   * Centroid / headquarters coordinates.
+   *
+   * Not populated in the current dataset — the palika registry ships without
+   * coordinates. Use `nepali-geo-pro-max/geo/local-units` plus
+   * `findLocalUnitFeatureByCoords()` to resolve a coordinate instead.
+   */
   readonly coords?: LatLng;
   /** Postal code if known. */
   readonly postalCode?: string;

@@ -64,7 +64,7 @@ yarn add nepali-geo-pro-max
 bun add nepali-geo-pro-max
 ```
 
-Works with **Node ≥ 14**, modern browsers, Deno, Bun, Cloudflare Workers, Vercel Edge.
+Works with **Node ≥ 22**, modern browsers, Deno, Bun, Cloudflare Workers, Vercel Edge.
 
 ---
 
@@ -190,7 +190,7 @@ getDistrict("Kavre");                         // alias resolves to Kavrepalancho
 getDistrictsByProvince("Bagmati");            // 13 districts
 
 // Local units (palikas)
-getLocalUnits();                              // 17 (metro + sub-metro in v1)
+getLocalUnits();                              // 753 (all municipalities + rural municipalities)
 getLocalUnit("KMC");                          // alias
 getLocalUnit("काठमाडौँ महानगरपालिका");
 getLocalUnitsByDistrict("Kathmandu");
@@ -642,6 +642,11 @@ const palikas = district && getLocalUnitsByDistrict(district.id);
 
 Polygon GeoJSON loads only if you import the `/geo/*` subpaths — bundlers like Vite, esbuild, Rollup, and webpack tree-shake them out otherwise.
 
+> The `/geo/*` subpaths are served through the package's `exports` map, so they need a resolver
+> that supports it — Node ≥ 12.17, and any modern bundler. This package requires Node ≥ 22, so
+> every supported runtime resolves them. The root entry (`nepali-geo-pro-max`) additionally
+> works with legacy `main`-based resolution for older tooling.
+
 ### About the boundary
 
 The maps ship the official **चुच्चे (chuche) map of Nepal** — the post-May-2020 boundary that incorporates **Kalapani, Lipulekh, and Limpiyadhura** in Darchula district (Sudurpashchim Province) per Nepal's constitutional amendment. All 77 federal-restructured districts and 753 post-2017 palikas.
@@ -780,7 +785,7 @@ crossWalk("Kathmandu");
 | Function | Description |
 |---|---|
 | `formatAddress(parts, opts?)` | Structured → string |
-| `parseAddress(raw)` | String → `{ parts, confidence, unmatched }` |
+| `parseAddress(raw)` | String → `ParsedAddress` (`{ parts, confidence, unmatched }`) |
 | `validateAddress(parts)` | `{ ok, errors, resolved }` |
 
 `FormatAddressOptions`: `{ locale?: "en" \| "ne", style?: "short" \| "long" \| "postal", separator? }`.

@@ -32,7 +32,13 @@ import type {
 /** Bounding box `[minLng, minLat, maxLng, maxLat]`. */
 export type BBox = readonly [number, number, number, number];
 
-/** Compute bbox of a feature collection. */
+/**
+ * Compute bbox of a feature collection.
+ *
+ * @param fc - District, province, or local-unit FeatureCollection.
+ * @returns `[minLng, minLat, maxLng, maxLat]`.
+ * @throws RangeError if the collection contains no coordinates.
+ */
 export function computeBBox(
   fc:
     | DistrictGeoFeatureCollection
@@ -47,6 +53,9 @@ export function computeBBox(
       if (x > maxX) maxX = x;
       if (y > maxY) maxY = y;
     });
+  }
+  if (!Number.isFinite(minX) || !Number.isFinite(minY)) {
+    throw new RangeError("computeBBox: FeatureCollection contains no coordinates");
   }
   return [minX, minY, maxX, maxY];
 }
@@ -145,6 +154,12 @@ type AnyFc =
  * want to render each path as a component with event handlers.
  *
  * For a one-shot SVG string (SSR, static files, emails), use `toSvg()`.
+ *
+ * @param fc - District, province, or local-unit FeatureCollection.
+ * @param options - Sizing, fill, and id-prefix overrides.
+ * @returns Projection metadata plus the per-feature path data.
+ * @throws RangeError if the collection is empty or the requested size is
+ *   degenerate.
  */
 export function toSvgPaths<F extends AdminFeature = AdminFeature>(
   fc: AnyFc,
@@ -154,6 +169,19 @@ export function toSvgPaths<F extends AdminFeature = AdminFeature>(
   > = {},
 ): SvgPathsResult<F> {
   const { width = 800, height, padding = 8, fill = "#e0e0e0", idPrefix = "path" } = options;
+
+  if (!Number.isFinite(width) || width <= 0) {
+    throw new RangeError(`toSvgPaths: width must be a positive number, got ${width}`);
+  }
+  if (height !== undefined && (!Number.isFinite(height) || height <= 0)) {
+    throw new RangeError(`toSvgPaths: height must be a positive number, got ${height}`);
+  }
+  if (!Number.isFinite(padding) || padding < 0) {
+    throw new RangeError(`toSvgPaths: padding must be a non-negative number, got ${padding}`);
+  }
+  if (!fc.features || fc.features.length === 0) {
+    throw new RangeError("toSvgPaths: empty or degenerate FeatureCollection");
+  }
 
   const bbox = computeBBox(fc);
   const [minX, minY, maxX, maxY] = bbox;
@@ -167,6 +195,11 @@ export function toSvgPaths<F extends AdminFeature = AdminFeature>(
   const aspect = dx / dy;
   const actualHeight = height ?? Math.round(innerW / aspect + 2 * padding);
   const innerH = actualHeight - 2 * padding;
+  if (innerW <= 0 || innerH <= 0) {
+    throw new RangeError(
+      `toSvgPaths: padding ${padding} leaves no room inside ${width}x${actualHeight}`,
+    );
+  }
   const scale = Math.min(innerW / dx, innerH / dy);
   const offsetX = padding + (innerW - dx * scale) / 2;
   const offsetY = padding + (innerH - dy * scale) / 2;
@@ -225,6 +258,12 @@ export function toSvgPaths<F extends AdminFeature = AdminFeature>(
  *
  * For interactive React/Vue/Svelte rendering with per-feature event handlers,
  * use `toSvgPaths()` instead.
+ *
+ * @param fc - District, province, or local-unit FeatureCollection.
+ * @param options - Sizing, colours, title, and per-feature attribute hooks.
+ * @returns A standalone SVG document.
+ * @throws RangeError if the collection is empty or the requested size is
+ *   degenerate (non-positive width/height, or padding that leaves no room).
  */
 export function toSvg(fc: AnyFc, options: ToSvgOptions = {}): string {
   const {

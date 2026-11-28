@@ -585,6 +585,11 @@ export const POSTAL_CODES: Readonly<Record<string, string>> = {
  * branch lists, not strictly per-palika, because the legacy system was
  * organised by district + branch PO, not by palika. Useful for reverse
  * lookup or address validation across the whole district.
+ *
+ * Keys are lower-case and suffixed with `" district"` (e.g.
+ * `"kathmandu district"`), matching the lower-case key convention of
+ * `POSTAL_CODES`. Only the 21 districts with a documented branch list are
+ * present — an absent key means "no branch list published", not "no branch".
  */
 export const POSTAL_CODE_BRANCHES: Readonly<Record<string, readonly string[]>> = {
   "kathmandu district": ["44600", "44601", "44602", "44603", "44604", "44605", "44606", "44608", "44609", "44610", "44611", "44613", "44614", "44615", "44616", "44617", "44618", "44619", "44620", "44621", "44622"],

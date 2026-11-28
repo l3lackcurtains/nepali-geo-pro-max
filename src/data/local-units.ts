@@ -19,8 +19,9 @@
  *  - "Parwat"    -> "Parbat"
  *  - "Acham"     -> "Achham"
  *
- * The 17 metropolitan / sub-metropolitan rows preserve the bilingual names,
- * postal codes, ward counts, and aliases already shipped in `local-units.ts`.
+ * The 17 metropolitan / sub-metropolitan rows keep their own postal codes and
+ * aliases (e.g. `"KMC"`, `"Patan"`), which are merged in on top of the
+ * `POSTAL_CODES` table below.
  */
 
 import { DISTRICTS } from "./districts.js";
@@ -97,7 +98,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Rawa Besi Rural Municipality", nameNe: "रावा बेसी गाउँपालिका", type: "rural-municipality", districtNameEn: "Khotang", wards: 6 },
   { nameEn: "Sakela Rural Municipality", nameNe: "साकेला गाउँपालिका", type: "rural-municipality", districtNameEn: "Khotang", wards: 5 },
   // Morang: 1 metro, 8 muni, 8 gaupalika
-  { nameEn: "Biratnagar Metropolitan City", nameNe: "विराटनगर महानगरपालिका", type: "metropolitan", districtNameEn: "Morang", wards: 19, postalCode: "56600", aliases: ["Biratnagar"] },
+  { nameEn: "Biratnagar Metropolitan City", nameNe: "विराटनगर महानगरपालिका", type: "metropolitan", districtNameEn: "Morang", wards: 19, postalCode: "56600", aliases: ["Biratnagar", "विराटनगर"] },
   { nameEn: "Belbari Municipality", nameNe: "बेलवारी नगरपालिका", type: "municipality", districtNameEn: "Morang", wards: 11 },
   { nameEn: "Letang Municipality", nameNe: "लेटाङ नगरपालिका", type: "municipality", districtNameEn: "Morang", wards: 9 },
   { nameEn: "Pathari Shanischare Municipality", nameNe: "पथरी शनिश्चरे नगरपालिका", type: "municipality", districtNameEn: "Morang", wards: 10 },
@@ -153,8 +154,8 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Sotang Rural Municipality", nameNe: "सोताङ गाउँपालिका", type: "rural-municipality", districtNameEn: "Solukhumbu", wards: 5 },
   { nameEn: "Thulung Dudhkoshi Rural Municipality", nameNe: "थुलुङ दुधकोशी गाउँपालिका", type: "rural-municipality", districtNameEn: "Solukhumbu", wards: 9 },
   // Sunsari: 2 sub-metro, 4 muni, 6 gaupalika
-  { nameEn: "Dharan Sub-Metropolitan City", nameNe: "धरान उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Sunsari", wards: 20, postalCode: "56700", aliases: ["Dharan"] },
-  { nameEn: "Itahari Sub-Metropolitan City", nameNe: "इटहरी उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Sunsari", wards: 20, postalCode: "56705", aliases: ["Itahari"] },
+  { nameEn: "Dharan Sub-Metropolitan City", nameNe: "धरान उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Sunsari", wards: 20, postalCode: "56700", aliases: ["Dharan", "धरान"] },
+  { nameEn: "Itahari Sub-Metropolitan City", nameNe: "इटहरी उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Sunsari", wards: 20, postalCode: "56705", aliases: ["Itahari", "इटहरी"] },
   { nameEn: "BarahaKshetra Municipality", nameNe: "बराहक्षेत्र नगरपालिका", type: "municipality", districtNameEn: "Sunsari", wards: 11 },
   { nameEn: "Duhabi Municipality", nameNe: "दुहवी नगरपालिका", type: "municipality", districtNameEn: "Sunsari", wards: 12 },
   { nameEn: "Inaruwa Municipality", nameNe: "ईनरुवा नगरपालिका", type: "municipality", districtNameEn: "Sunsari", wards: 10 },
@@ -194,8 +195,8 @@ const FULL_SEED: readonly FullSeed[] = [
 
   // ----- Province 2 (Madhesh) -----
   // Bara: 2 sub-metro, 5 muni, 9 gaupalika
-  { nameEn: "Jeetpur Simara Sub-Metropolitan City", nameNe: "जीतपुर सिमरा उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Bara", wards: 24, aliases: ["Jeetpur Simara", "Jitpur Simara"] },
-  { nameEn: "Kalaiya Sub-Metropolitan City", nameNe: "कलैया उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Bara", wards: 27, postalCode: "44400", aliases: ["Kalaiya"] },
+  { nameEn: "Jeetpur Simara Sub-Metropolitan City", nameNe: "जीतपुर सिमरा उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Bara", wards: 24, aliases: ["Jeetpur Simara", "Jitpur Simara", "जीतपुर सिमरा"] },
+  { nameEn: "Kalaiya Sub-Metropolitan City", nameNe: "कलैया उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Bara", wards: 27, postalCode: "44400", aliases: ["Kalaiya", "कलैया"] },
   { nameEn: "Kolhabi Municipality", nameNe: "कोल्हवी नगरपालिका", type: "municipality", districtNameEn: "Bara", wards: 11 },
   { nameEn: "Mahagadhimai Municipality", nameNe: "महागढीमाई नगरपालिका", type: "municipality", districtNameEn: "Bara", wards: 11 },
   { nameEn: "Nijgadh Municipality", nameNe: "निजगढ नगरपालिका", type: "municipality", districtNameEn: "Bara", wards: 13 },
@@ -211,7 +212,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Prasauni Rural Municipality", nameNe: "प्रसौनी गाउँपालिका", type: "rural-municipality", districtNameEn: "Bara", wards: 7 },
   { nameEn: "Suwarna Rural Municipality", nameNe: "सुवर्ण गाउँपालिका", type: "rural-municipality", districtNameEn: "Bara", wards: 8 },
   // Dhanusha: 1 sub-metro, 11 muni, 6 gaupalika
-  { nameEn: "Janakpurdham Sub-Metropolitan City", nameNe: "जनकपुरधाम उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dhanusha", wards: 24, postalCode: "45600", aliases: ["Janakpur", "Janakpurdham"] },
+  { nameEn: "Janakpurdham Sub-Metropolitan City", nameNe: "जनकपुरधाम उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dhanusha", wards: 24, postalCode: "45600", aliases: ["Janakpur", "Janakpurdham", "जनकपुर"] },
   { nameEn: "Bideha Municipality", nameNe: "विदेह नगरपालिका", type: "municipality", districtNameEn: "Dhanusha", wards: 9 },
   { nameEn: "Chhireshwarnath Municipality", nameNe: "क्षिरेश्वरनाथ नगरपालिका", type: "municipality", districtNameEn: "Dhanusha", wards: 10 },
   { nameEn: "Dhanushadham Municipality", nameNe: "धनुषाधाम नगरपालिका", type: "municipality", districtNameEn: "Dhanusha", wards: 9 },
@@ -246,7 +247,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Samsi Rural Municipality", nameNe: "साम्सी गाउँपालिका", type: "rural-municipality", districtNameEn: "Mahottari", wards: 7 },
   { nameEn: "Sonama Rural Municipality", nameNe: "सोनमा गाउँपालिका", type: "rural-municipality", districtNameEn: "Mahottari", wards: 8 },
   // Parsa: 1 metro, 3 muni, 10 gaupalika
-  { nameEn: "Birgunj Metropolitan City", nameNe: "वीरगञ्ज महानगरपालिका", type: "metropolitan", districtNameEn: "Parsa", wards: 32, postalCode: "44300", aliases: ["Birgunj", "Birganj"] },
+  { nameEn: "Birgunj Metropolitan City", nameNe: "वीरगञ्ज महानगरपालिका", type: "metropolitan", districtNameEn: "Parsa", wards: 32, postalCode: "44300", aliases: ["Birgunj", "Birganj", "वीरगञ्ज"] },
   { nameEn: "Bahudarmai Municipality", nameNe: "बहुदरमाई नगरपालिका", type: "municipality", districtNameEn: "Parsa", wards: 9 },
   { nameEn: "Parsagadhi Municipality", nameNe: "पर्सागढी नगरपालिका", type: "municipality", districtNameEn: "Parsa", wards: 9 },
   { nameEn: "Pokhariya Municipality", nameNe: "पोखरिया नगरपालिका", type: "municipality", districtNameEn: "Parsa", wards: 10 },
@@ -345,7 +346,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Madhyapur Thimi Municipality", nameNe: "मध्यपुर थिमी नगरपालिका", type: "municipality", districtNameEn: "Bhaktapur", wards: 9 },
   { nameEn: "Suryabinayak Municipality", nameNe: "सूर्यविनायक नगरपालिका", type: "municipality", districtNameEn: "Bhaktapur", wards: 10 },
   // Chitwan: 1 metro, 5 muni, 1 gaupalika
-  { nameEn: "Bharatpur Metropolitan City", nameNe: "भरतपुर महानगरपालिका", type: "metropolitan", districtNameEn: "Chitwan", wards: 29, postalCode: "44200", aliases: ["Bharatpur"] },
+  { nameEn: "Bharatpur Metropolitan City", nameNe: "भरतपुर महानगरपालिका", type: "metropolitan", districtNameEn: "Chitwan", wards: 29, postalCode: "44200", aliases: ["Bharatpur", "भरतपुर"] },
   { nameEn: "Kalika Municipality", nameNe: "कालिका नगरपालिका", type: "municipality", districtNameEn: "Chitwan", wards: 11 },
   { nameEn: "Khairhani Municipality", nameNe: "खैरहनी नगरपालिका", type: "municipality", districtNameEn: "Chitwan", wards: 13 },
   { nameEn: "Madi Municipality", nameNe: "माडी नगरपालिका", type: "municipality", districtNameEn: "Chitwan", wards: 9 },
@@ -403,14 +404,14 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Roshi Rural Municipality", nameNe: "रोशी गाउँपालिका", type: "rural-municipality", districtNameEn: "Kavrepalanchok", wards: 12 },
   { nameEn: "Temal Rural Municipality", nameNe: "तेमाल गाउँपालिका", type: "rural-municipality", districtNameEn: "Kavrepalanchok", wards: 9 },
   // Lalitpur: 1 metro, 2 muni, 3 gaupalika
-  { nameEn: "Lalitpur Metropolitan City", nameNe: "ललितपुर महानगरपालिका", type: "metropolitan", districtNameEn: "Lalitpur", wards: 29, postalCode: "44700", aliases: ["Lalitpur", "Patan", "LMC"] },
+  { nameEn: "Lalitpur Metropolitan City", nameNe: "ललितपुर महानगरपालिका", type: "metropolitan", districtNameEn: "Lalitpur", wards: 29, postalCode: "44700", aliases: ["Lalitpur", "Patan", "LMC", "ललितपुर"] },
   { nameEn: "Godawari Municipality", nameNe: "गोदावरी नगरपालिका", type: "municipality", districtNameEn: "Lalitpur", wards: 14 },
   { nameEn: "Mahalaxmi Municipality", nameNe: "महालक्ष्मी नगरपालिका", type: "municipality", districtNameEn: "Lalitpur", wards: 10 },
   { nameEn: "Bagmati Rural Municipality", nameNe: "बागमती गाउँपालिका", type: "rural-municipality", districtNameEn: "Lalitpur", wards: 7 },
   { nameEn: "Konjyosom Rural Municipality", nameNe: "कोन्ज्योसोम गाउँपालिका", type: "rural-municipality", districtNameEn: "Lalitpur", wards: 5 },
   { nameEn: "Mahankal Rural Municipality", nameNe: "महाङ्काल गाउँपालिका", type: "rural-municipality", districtNameEn: "Lalitpur", wards: 6 },
   // Makwanpur: 1 sub-metro, 1 muni, 8 gaupalika
-  { nameEn: "Hetauda Sub-Metropolitan City", nameNe: "हेटौँडा उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Makwanpur", wards: 19, postalCode: "44100", aliases: ["Hetauda"] },
+  { nameEn: "Hetauda Sub-Metropolitan City", nameNe: "हेटौँडा उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Makwanpur", wards: 19, postalCode: "44100", aliases: ["Hetauda", "हेटौँडा"] },
   { nameEn: "Thaha Municipality", nameNe: "थाहा नगरपालिका", type: "municipality", districtNameEn: "Makwanpur", wards: 12 },
   { nameEn: "Bagmati Rural Municipality", nameNe: "बाग्मति गाउँपालिका", type: "rural-municipality", districtNameEn: "Makwanpur", wards: 9 },
   { nameEn: "Bakaiya Rural Municipality", nameNe: "बकैया गाउँपालिका", type: "rural-municipality", districtNameEn: "Makwanpur", wards: 12 },
@@ -497,7 +498,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Siranchowk Rural Municipality", nameNe: "सिरानचोक गाउँपालिका", type: "rural-municipality", districtNameEn: "Gorkha", wards: 8 },
   { nameEn: "Sulikot Rural Municipality", nameNe: "बारपाक सुलिकोट गाउँपालिका", type: "rural-municipality", districtNameEn: "Gorkha", wards: 8 },
   // Kaski: 1 metro, 4 gaupalika
-  { nameEn: "Pokhara Metropolitan City", nameNe: "पोखरा महानगरपालिका", type: "metropolitan", districtNameEn: "Kaski", wards: 33, postalCode: "33700", aliases: ["Pokhara", "Pokhara Lekhnath"] },
+  { nameEn: "Pokhara Metropolitan City", nameNe: "पोखरा महानगरपालिका", type: "metropolitan", districtNameEn: "Kaski", wards: 33, postalCode: "33700", aliases: ["Pokhara", "Pokhara Lekhnath", "पोखरा"] },
   { nameEn: "Annapurna Rural Municipality", nameNe: "अन्नपूर्ण गाउँपालिका", type: "rural-municipality", districtNameEn: "Kaski", wards: 11 },
   { nameEn: "Machhapuchchhre Rural Municipality", nameNe: "माछापुच्छ्रे गाउँपालिका", type: "rural-municipality", districtNameEn: "Kaski", wards: 9 },
   { nameEn: "Madi Rural Municipality", nameNe: "मादी गाउँपालिका", type: "rural-municipality", districtNameEn: "Kaski", wards: 12 },
@@ -579,7 +580,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Malarani Rural Municipality", nameNe: "मालारानी गाउँपालिका", type: "rural-municipality", districtNameEn: "Arghakhanchi", wards: 9 },
   { nameEn: "Panini Rural Municipality", nameNe: "पाणिनी गाउँपालिका", type: "rural-municipality", districtNameEn: "Arghakhanchi", wards: 8 },
   // Banke: 1 sub-metro, 1 muni, 6 gaupalika
-  { nameEn: "Nepalgunj Sub-Metropolitan City", nameNe: "नेपालगञ्ज उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Banke", wards: 23, postalCode: "21900", aliases: ["Nepalganj", "Nepalgunj"] },
+  { nameEn: "Nepalgunj Sub-Metropolitan City", nameNe: "नेपालगञ्ज उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Banke", wards: 23, postalCode: "21900", aliases: ["Nepalganj", "Nepalgunj", "नेपालगञ्ज"] },
   { nameEn: "Kohalpur Municipality", nameNe: "कोहलपुर नगरपालिका", type: "municipality", districtNameEn: "Banke", wards: 15 },
   { nameEn: "Baijanath Rural Municipality", nameNe: "बैजनाथ गाउँपालिका", type: "rural-municipality", districtNameEn: "Banke", wards: 8 },
   { nameEn: "Duduwa Rural Municipality", nameNe: "डुडुवा गाउँपालिका", type: "rural-municipality", districtNameEn: "Banke", wards: 6 },
@@ -597,8 +598,8 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Badhaiyatal Rural Municipality", nameNe: "बढैयाताल गाउँपालिका", type: "rural-municipality", districtNameEn: "Bardiya", wards: 9 },
   { nameEn: "Geruwa Rural Municipality", nameNe: "गेरुवा गाउँपालिका", type: "rural-municipality", districtNameEn: "Bardiya", wards: 6 },
   // Dang: 2 sub-metro, 1 muni, 7 gaupalika
-  { nameEn: "Ghorahi Sub-Metropolitan City", nameNe: "घोराही उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dang", wards: 19, postalCode: "22414", aliases: ["Ghorahi"] },
-  { nameEn: "Tulsipur Sub-Metropolitan City", nameNe: "तुलसीपुर उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dang", wards: 19, postalCode: "22400", aliases: ["Tulsipur"] },
+  { nameEn: "Ghorahi Sub-Metropolitan City", nameNe: "घोराही उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dang", wards: 19, postalCode: "22414", aliases: ["Ghorahi", "घोराही"] },
+  { nameEn: "Tulsipur Sub-Metropolitan City", nameNe: "तुलसीपुर उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Dang", wards: 19, postalCode: "22400", aliases: ["Tulsipur", "तुल्सीपुर"] },
   { nameEn: "Lamahi Municipality", nameNe: "लमही नगरपालिका", type: "municipality", districtNameEn: "Dang", wards: 9 },
   { nameEn: "Babai Rural Municipality", nameNe: "बबई गाउँपालिका", type: "rural-municipality", districtNameEn: "Dang", wards: 7 },
   { nameEn: "Banglachuli Rural Municipality", nameNe: "बंगलाचुली गाउँपालिका", type: "rural-municipality", districtNameEn: "Dang", wards: 8 },
@@ -676,7 +677,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Thawang Rural Municipality", nameNe: "थवाङ गाउँपालिका", type: "rural-municipality", districtNameEn: "Rolpa", wards: 5 },
   { nameEn: "Triveni Rural Municipality", nameNe: "त्रिवेणी गाउँपालिका", type: "rural-municipality", districtNameEn: "Rolpa", wards: 7 },
   // Rupandehi: 1 sub-metro, 5 muni, 10 gaupalika
-  { nameEn: "Butwal Sub-Metropolitan City", nameNe: "बुटवल उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Rupandehi", wards: 19, postalCode: "32907", aliases: ["Butwal"] },
+  { nameEn: "Butwal Sub-Metropolitan City", nameNe: "बुटवल उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Rupandehi", wards: 19, postalCode: "32907", aliases: ["Butwal", "बुटवल"] },
   { nameEn: "Devdaha Municipality", nameNe: "देवदह नगरपालिका", type: "municipality", districtNameEn: "Rupandehi", wards: 12 },
   { nameEn: "Lumbini Sanskritik Municipality", nameNe: "लुम्बिनी सांस्कृतिक नगरपालिका", type: "municipality", districtNameEn: "Rupandehi", wards: 13 },
   { nameEn: "Sainamaina Municipality", nameNe: "सैनामैना नगरपालिका", type: "municipality", districtNameEn: "Rupandehi", wards: 11 },
@@ -859,7 +860,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Purbichauki Rural Municipality", nameNe: "पूर्वीचौकी गाउँपालिका", type: "rural-municipality", districtNameEn: "Doti", wards: 7 },
   { nameEn: "Sayal Rural Municipality", nameNe: "सायल गाउँपालिका", type: "rural-municipality", districtNameEn: "Doti", wards: 6 },
   // Kailali: 1 sub-metro, 6 muni, 6 gaupalika
-  { nameEn: "Dhangadhi Sub-Metropolitan City", nameNe: "धनगढी उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Kailali", wards: 19, postalCode: "10900", aliases: ["Dhangadi", "Dhangadhi"] },
+  { nameEn: "Dhangadhi Sub-Metropolitan City", nameNe: "धनगढी उपमहानगरपालिका", type: "sub-metropolitan", districtNameEn: "Kailali", wards: 19, postalCode: "10900", aliases: ["Dhangadi", "Dhangadhi", "धनगढी"] },
   { nameEn: "Bhajni Municipality", nameNe: "भजनी नगरपालिका", type: "municipality", districtNameEn: "Kailali", wards: 9 },
   { nameEn: "Gauriganga Municipality", nameNe: "गौरीगंगा नगरपालिका", type: "municipality", districtNameEn: "Kailali", wards: 11 },
   { nameEn: "Ghodaghodi Municipality", nameNe: "घोडाघोडी नगरपालिका", type: "municipality", districtNameEn: "Kailali", wards: 12 },
@@ -877,7 +878,7 @@ const FULL_SEED: readonly FullSeed[] = [
   { nameEn: "Belauri Municipality", nameNe: "बेलौरी नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 10 },
   { nameEn: "Bhimdatta Municipality", nameNe: "भीमदत्त नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 19 },
   { nameEn: "Krishnapur Municipality", nameNe: "कृष्णपुर नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 9 },
-  { nameEn: "Mahakali Municipality", nameNe: "माहाकाली नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 10 },
+  { nameEn: "Mahakali Municipality", nameNe: "महाकाली नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 10 },
   { nameEn: "Punarbas Municipality", nameNe: "पुर्नवास नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 11 },
   { nameEn: "Shuklaphanta Municipality", nameNe: "शुक्लाफाँटा नगरपालिका", type: "municipality", districtNameEn: "Kanchanpur", wards: 12 },
   { nameEn: "Beldandi Rural Municipality", nameNe: "बेलडाडी गाउँपालिका", type: "rural-municipality", districtNameEn: "Kanchanpur", wards: 5 },

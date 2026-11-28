@@ -3,9 +3,11 @@
  * structured `AddressParts`.
  *
  * Three styles:
- *  - `"short"` — `"Ward 5, Kathmandu, Bagmati"`
- *  - `"long"`  — `"Ward 5, Kathmandu Metropolitan City, Kathmandu, Bagmati Province"`
- *  - `"postal"` — `"Ward 5, Kathmandu Metropolitan City, Kathmandu, 44600 Bagmati"`
+ *  - `"short"`  — `"Ward 5, Kathmandu, Kathmandu, Bagmati"`
+ *  - `"long"`   — `"Ward 5, Kathmandu Metropolitan City, Kathmandu, Bagmati Province"`
+ *  - `"postal"` — `"Ward 5, Kathmandu Metropolitan City, Kathmandu, 44600, Bagmati"`
+ *
+ * The `"Province"` suffix is only added in the `"long"` style (English locale).
  *
  * Two locales: `"en"` and `"ne"`.
  */
@@ -23,18 +25,33 @@ export interface FormatAddressOptions {
   readonly separator?: string;
 }
 
-/** Format a structured address into a single string. */
+/**
+ * Format a structured address into a single string.
+ *
+ * Unknown province / district / local-unit values are passed through
+ * verbatim, so partially-valid addresses still render.
+ *
+ * @param parts - The address parts to format.
+ * @param options - Locale, style, and separator overrides.
+ * @returns The formatted address.
+ * @throws TypeError if `parts` is not an object.
+ */
 export function formatAddress(
   parts: AddressParts,
   options: FormatAddressOptions = {},
 ): string {
+  if (typeof parts !== "object" || parts === null || Array.isArray(parts)) {
+    throw new TypeError(
+      `formatAddress: parts must be an object, received ${parts === null ? "null" : typeof parts}`,
+    );
+  }
   const { locale = "en", style = "long", separator = ", " } = options;
   const segments: string[] = [];
 
   if (parts.house) segments.push(parts.house);
   if (parts.tole) segments.push(parts.tole);
 
-  if (typeof parts.ward === "number") {
+  if (typeof parts.ward === "number" && Number.isFinite(parts.ward)) {
     segments.push(locale === "ne" ? `वडा ${toDevanagariDigits(parts.ward)}` : `Ward ${parts.ward}`);
   }
 
@@ -83,6 +100,12 @@ function simplifyLocalUnitName(name: string): string {
 
 const DEV_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
 
+/**
+ * Render a number using Devanagari digits.
+ *
+ * @param n - The number to render.
+ * @returns The number written with Devanagari numerals.
+ */
 function toDevanagariDigits(n: number): string {
   return String(n)
     .split("")

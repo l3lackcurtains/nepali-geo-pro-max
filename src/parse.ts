@@ -7,7 +7,6 @@
 
 import { getDistrict, getLocalUnit, getProvince } from "./lookup.js";
 import type { AddressParts } from "./types.js";
-import { fold } from "./util.js";
 
 /** Result of `parseAddress`. */
 export interface ParsedAddress {
@@ -18,7 +17,20 @@ export interface ParsedAddress {
   readonly unmatched: readonly string[];
 }
 
-/** Parse a free-form address string into structured parts. */
+/**
+ * Ward markers: `"Ward 5"`, `"Ward No. 5"`, `"ward-5"`, `"W5"`, `"वडा ५"`,
+ * `"वडा नं. ५"`.
+ */
+const WARD_PATTERN =
+  /^(?:ward|वडा|w)\s*(?:no\.?|नं\.?)?\s*[-.]?\s*([0-9०-९]+)$/i;
+
+/**
+ * Parse a free-form address string into structured parts.
+ *
+ * @param raw - Free-form address text.
+ * @returns The parsed parts, a 0..1 confidence score, and the tokens that
+ *   could not be classified. Empty / non-string input yields empty parts.
+ */
 export function parseAddress(raw: string): ParsedAddress {
   if (typeof raw !== "string" || raw.trim().length === 0) {
     return {
@@ -28,8 +40,7 @@ export function parseAddress(raw: string): ParsedAddress {
     };
   }
 
-  // Tokenize on commas and whitespace, but keep multi-word phrases by also
-  // doing a sliding-window search for known names.
+  // Split on commas and newlines; multi-word place names stay in one token.
   const trimmed = raw.trim();
   const tokens = trimmed.split(/[,\n]/).map((t) => t.trim()).filter(Boolean);
 
@@ -37,16 +48,17 @@ export function parseAddress(raw: string): ParsedAddress {
   const unmatched: string[] = [];
 
   for (const tok of tokens) {
-    // Ward — matches "Ward N", "वडा N", "W-N", "ward no. N"
-    const wardMatch = tok.match(/^(?:ward|वडा|w[- .]?(?:no\.?\s*)?)\s*([0-9०-९]+)$/i);
+    // Ward — matches "Ward N", "Ward No. N", "ward-N", "W-N", "वडा N", "वडा नं. N"
+    const wardMatch = tok.match(WARD_PATTERN);
     if (wardMatch) {
       out.ward = parseInt(asciify(wardMatch[1]!), 10);
       continue;
     }
 
-    // Postal code — 5-digit pattern
-    if (/^\d{5}$/.test(tok)) {
-      out.postalCode = tok;
+    // Postal code — 5 digits (ASCII or Devanagari numerals)
+    const asciiTok = asciify(tok);
+    if (/^\d{5}$/.test(asciiTok)) {
+      out.postalCode = asciiTok;
       continue;
     }
 
@@ -112,12 +124,15 @@ const DEV_TO_ASCII: Record<string, string> = {
   "५": "5", "६": "6", "७": "7", "८": "8", "९": "9",
 };
 
+/**
+ * Convert Devanagari numerals to ASCII digits; other characters pass through.
+ *
+ * @param s - Text possibly containing Devanagari digits.
+ * @returns The text with Devanagari digits replaced by ASCII ones.
+ */
 function asciify(s: string): string {
   return s
     .split("")
     .map((c) => DEV_TO_ASCII[c] ?? c)
     .join("");
 }
-
-// Use fold to avoid unused-import warning (re-export for power users).
-export { fold };

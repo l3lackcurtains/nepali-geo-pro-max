@@ -1,10 +1,9 @@
 /**
  * `nepali-geo-pro-max` — Nepal administrative divisions library.
  *
- * 7 provinces, 77 districts, and (in v1) all 17 metro/sub-metropolitan
- * cities — with bilingual names, capitals, postal codes, fuzzy search,
- * address formatter, address parser, and validation. TypeScript-first,
- * zero dependencies.
+ * 7 provinces, 77 districts, and all 753 local-level units (palikas) — with
+ * bilingual names, capitals, postal codes, fuzzy search, address formatter,
+ * address parser, and validation. TypeScript-first, zero dependencies.
  *
  * @packageDocumentation
  *

@@ -6,10 +6,17 @@
  * The codes align to the post-2017 federal palika hierarchy. Structure is
  * `PDDPP`:
  *   - first digit  = province (1-7)
- *   - next 2 digits = district sequence within the province
- *   - last 2 digits = palika sequence within the district
+ *   - next 2 digits = district within that province (GPO's own district
+ *     numbering — it does **not** match the district's ordinal in this
+ *     package; e.g. GPO district `06` in Koshi is Bhojpur, which is the
+ *     package's `P1.D01`)
+ *   - last 2 digits = palika within that district (GPO's own sequence — it
+ *     does **not** match the palika's `.Lxx` ordinal either)
  * GPO also publishes 7-digit codes (`PDDPPWW`) that append a 2-digit ward.
  * Only the 5-digit palika code is shipped here.
+ *
+ * The district digits are unique inside a province, so a code always
+ * resolves to exactly one province + district + palika.
  *
  * Operational status: the legacy 1991 codes (e.g. Kathmandu = 44600) are
  * still common on physical mail; the federal-aligned codes (e.g. Kathmandu
@@ -21,10 +28,10 @@
  *
  * Source: https://gpo.gov.np/pages/postal-code-1259614658/
  * Coverage: 752 / 753 palikas.
- *   The 1 unmapped row is "Chandani-Dodhara Municipality" (Kanchanpur, code
- *   70905) - listed by GPO but absent from local-units.ts (likely a
- *   GPO-side rename of "Mahakali Municipality (Kanchanpur)"; not auto-mapped
- *   to avoid fabricating an identity that has not been confirmed).
+ *   The one registry palika that is not mapped is **Mahakali Municipality**
+ *   (Kanchanpur): GPO publishes its branch as "Chandani-Dodhara" (code
+ *   70905), a name that does not exist in the palika registry, so the row was
+ *   left out rather than guessed.
  *
  * Verification:
  *   - Kathmandu Metropolitan City -> 30608 (matches GPO published example).

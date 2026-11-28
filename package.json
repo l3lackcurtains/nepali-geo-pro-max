@@ -1,6 +1,6 @@
 {
   "name": "nepali-geo-pro-max",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "नेपाली भूगोल — Nepal administrative divisions: 7 provinces, 77 districts, metropolitan / sub-metropolitan / municipalities / rural municipalities, with bilingual names (English + Devanagari), capital coordinates, fuzzy search, address formatter, address parser, and validation. TypeScript-first, zero deps, ESM+CJS.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -8,35 +8,61 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./geo": {
-      "types": "./dist/geo/index.d.ts",
-      "import": "./dist/geo/index.js",
-      "require": "./dist/geo/index.cjs"
+      "import": {
+        "types": "./dist/geo/index.d.ts",
+        "default": "./dist/geo/index.js"
+      },
+      "require": {
+        "types": "./dist/geo/index.d.cts",
+        "default": "./dist/geo/index.cjs"
+      }
     },
     "./geo/districts": {
-      "types": "./dist/geo/districts.d.ts",
-      "import": "./dist/geo/districts.js",
-      "require": "./dist/geo/districts.cjs"
+      "import": {
+        "types": "./dist/geo/districts.d.ts",
+        "default": "./dist/geo/districts.js"
+      },
+      "require": {
+        "types": "./dist/geo/districts.d.cts",
+        "default": "./dist/geo/districts.cjs"
+      }
     },
     "./geo/provinces": {
-      "types": "./dist/geo/provinces.d.ts",
-      "import": "./dist/geo/provinces.js",
-      "require": "./dist/geo/provinces.cjs"
+      "import": {
+        "types": "./dist/geo/provinces.d.ts",
+        "default": "./dist/geo/provinces.js"
+      },
+      "require": {
+        "types": "./dist/geo/provinces.d.cts",
+        "default": "./dist/geo/provinces.cjs"
+      }
     },
     "./geo/local-units": {
-      "types": "./dist/geo/local-units.d.ts",
-      "import": "./dist/geo/local-units.js",
-      "require": "./dist/geo/local-units.cjs"
+      "import": {
+        "types": "./dist/geo/local-units.d.ts",
+        "default": "./dist/geo/local-units.js"
+      },
+      "require": {
+        "types": "./dist/geo/local-units.d.cts",
+        "default": "./dist/geo/local-units.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "README.md",
+    "CHANGELOG.md",
     "llms.txt",
     "LICENSE"
   ],
@@ -46,7 +72,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build && npm run lint",
+    "lint": "publint"
   },
   "keywords": [
     "nepali",
@@ -82,11 +109,12 @@
   },
   "homepage": "https://github.com/l3lackcurtains/nepali-geo-pro-max#readme",
   "engines": {
-    "node": ">=14"
+    "node": ">=22"
   },
   "devDependencies": {
-    "tsup": "^8.0.0",
-    "typescript": "^5.4.0",
-    "vitest": "^1.6.0"
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
