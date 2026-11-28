@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.0](https://github.com/l3lackcurtains/nepali-geo-pro-max/compare/v2.0.0...v2.1.0) (2026-11-28)
+
+
+### Features
+
+* add postal code mapping and related functionality for local units ([d9f308b](https://github.com/l3lackcurtains/nepali-geo-pro-max/commit/d9f308bc8a091fe06203377319905d3b8b54e504))
+* add SVG rendering for Nepal admin boundaries ([4d7b15c](https://github.com/l3lackcurtains/nepali-geo-pro-max/commit/4d7b15cec82f3e07801e4cbdf7454e1bae00f6e3))
+* modernize toolchain and fix correctness issues for 2026-2027 ([bec8040](https://github.com/l3lackcurtains/nepali-geo-pro-max/commit/bec804089f9f55588430952254686963dfbd3029))
+
 ## [2.0.0] - 2026-11-28
 
 > **Major release.** Point-in-polygon now resolves boundary points, search ranking changed, and address validation is stricter. Read the *Changed (BREAKING)* list below before upgrading.

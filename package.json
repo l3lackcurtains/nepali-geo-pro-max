@@ -1,6 +1,6 @@
 {
   "name": "nepali-geo-pro-max",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "नेपाली भूगोल — Nepal administrative divisions: 7 provinces, 77 districts, metropolitan / sub-metropolitan / municipalities / rural municipalities, with bilingual names (English + Devanagari), capital coordinates, fuzzy search, address formatter, address parser, and validation. TypeScript-first, zero deps, ESM+CJS.",
   "type": "module",
   "main": "./dist/index.cjs",
